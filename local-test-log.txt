@@ -1,0 +1,148 @@
+─   ~/L/Cl/O/TI/CSE/environment/ag/s/prometheus-strands-sdk-agent   main ?1 ·······  08:13:36 PM
+╰─❯ python3 test_local.py
+🧪 Prometheus Strands Agent with SDK - Local Testing
+============================================================
+📦 Checking dependencies...
+   ✅ boto3
+   ✅ botocore
+   ✅ pydantic
+🔍 Checking Strands Agent SDK availability...
+   ❌ Strands Agent SDK not found
+   💡 Install with: pip3 install strands-agent-sdk
+   🔄 Using fallback implementation for testing
+🔐 Checking AWS credentials...
+   ✅ Found AWS credentials via boto3 session
+🚀 Testing Prometheus Strands Agent with SDK locally...
+
+📋 Initializing agent...
+2025-08-07 20:13:38,855 - prometheus_agent - INFO - Initialized prometheus-strands-agent v1.0.0
+2025-08-07 20:13:38,855 - prometheus_agent - WARNING - Strands Agent SDK not available, using fallback implementation
+
+🔧 Available tools:
+  - list_workspaces: List all Amazon Managed Prometheus workspaces in the specified region
+  - get_workspace: Get detailed information about a specific Amazon Managed Prometheus workspace
+  - query_metrics: Execute a PromQL query against an Amazon Managed Prometheus workspace
+  - get_workspace_status: Get the current status of an Amazon Managed Prometheus workspace
+
+🔍 Testing list_workspaces...
+2025-08-07 20:13:38,855 - prometheus_agent - INFO - Listing workspaces in region: us-east-1
+2025-08-07 20:13:39,387 - prometheus_agent - INFO - Created AMP client for region: us-east-1
+✅ Success: Found 4 workspaces in us-east-1
+   Found 4 workspaces
+   - ws-23c82b83-eaeb-480f-b9e8-c2e788025465 ({'statusCode': 'ACTIVE'})
+     Alias: eks-cluster-kinara-dev_workspace
+   - ws-7c0e42fa-672e-408e-9970-f4343ff6233f ({'statusCode': 'ACTIVE'})
+     Alias: eks-cluster-kinara-dev2_workspace
+   - ws-5ccb94fb-2442-4dfa-ad77-4e2d3fa289c5 ({'statusCode': 'ACTIVE'})
+     Alias: gv3-ran-outposts-cluster_workspace
+
+📊 Testing get_workspace...
+2025-08-07 20:13:39,784 - prometheus_agent - INFO - Listing workspaces in region: us-east-1
+   Testing with workspace: ws-23c82b83-eaeb-480f-b9e8-c2e788025465
+2025-08-07 20:13:39,890 - prometheus_agent - INFO - Getting workspace ws-23c82b83-eaeb-480f-b9e8-c2e788025465 in region: us-east-1
+✅ Success: Retrieved workspace ws-23c82b83-eaeb-480f-b9e8-c2e788025465
+   Status: {'statusCode': 'ACTIVE'}
+   Endpoint: https://aps-workspaces.us-east-1.amazonaws.com/workspaces/ws-23c82b83-eaeb-480f-b9e8-c2e788025465/
+
+📈 Testing query_metrics...
+2025-08-07 20:13:40,001 - prometheus_agent - INFO - Listing workspaces in region: us-east-1
+   Testing query preparation with workspace: ws-23c82b83-eaeb-480f-b9e8-c2e788025465
+2025-08-07 20:13:40,097 - prometheus_agent - INFO - Preparing query for workspace ws-23c82b83-eaeb-480f-b9e8-c2e788025465
+✅ Instant query success: Query prepared successfully
+   Query: up
+   Endpoint: https://aps-workspaces.us-east-1.amazonaws.com/workspaces/ws-23c82b83-eaeb-480f-b9e8-c2e788025465//api/v1/query
+   Testing range query preparation...
+2025-08-07 20:13:40,250 - prometheus_agent - INFO - Preparing query for workspace ws-23c82b83-eaeb-480f-b9e8-c2e788025465
+   ✅ Range query success: Query prepared successfully
+   Range endpoint: https://aps-workspaces.us-east-1.amazonaws.com/workspaces/ws-23c82b83-eaeb-480f-b9e8-c2e788025465//api/v1/query_range
+   Parameters: {
+      "query": "rate(http_requests_total[5m])",
+      "start": "2024-01-01T00:00:00Z",
+      "end": "2024-01-01T01:00:00Z",
+      "step": "15s"
+}
+
+📊 Testing get_workspace_status...
+2025-08-07 20:13:40,342 - prometheus_agent - INFO - Listing workspaces in region: us-east-1
+   Testing status check with workspace: ws-23c82b83-eaeb-480f-b9e8-c2e788025465
+2025-08-07 20:13:40,452 - prometheus_agent - INFO - Getting status for workspace ws-23c82b83-eaeb-480f-b9e8-c2e788025465
+✅ Success: Retrieved status for workspace ws-23c82b83-eaeb-480f-b9e8-c2e788025465
+   Status: {'statusCode': 'ACTIVE'}
+   Created: 2024-08-15T12:35:14.961000-05:00
+
+🌍 Testing different regions...
+   Testing region: us-west-2
+2025-08-07 20:13:40,547 - prometheus_agent - INFO - Listing workspaces in region: us-west-2
+2025-08-07 20:13:40,550 - prometheus_agent - INFO - Created AMP client for region: us-west-2
+   ✅ us-west-2: Found 1 workspaces
+   Testing region: eu-west-1
+2025-08-07 20:13:41,221 - prometheus_agent - INFO - Listing workspaces in region: eu-west-1
+2025-08-07 20:13:41,224 - prometheus_agent - INFO - Created AMP client for region: eu-west-1
+   ✅ eu-west-1: Found 0 workspaces
+   Testing region: ap-southeast-1
+2025-08-07 20:13:42,227 - prometheus_agent - INFO - Listing workspaces in region: ap-southeast-1
+2025-08-07 20:13:42,230 - prometheus_agent - INFO - Created AMP client for region: ap-southeast-1
+   ✅ ap-southeast-1: Found 0 workspaces
+
+🚨 Testing error handling...
+2025-08-07 20:13:43,611 - prometheus_agent - INFO - Getting workspace invalid-workspace-id in region: us-east-1
+2025-08-07 20:13:43,697 - prometheus_agent - ERROR - AWS API error: Workspace not found
+   ✅ Invalid workspace ID handling: AWS API error: Workspace not found
+   ✅ Missing parameter validation: workspace_id is required
+   ✅ Unknown tool handling: Unknown tool: unknown_tool
+2025-08-07 20:13:43,697 - prometheus_agent - INFO - Listing workspaces in region: invalid-region
+2025-08-07 20:13:43,702 - prometheus_agent - INFO - Created AMP client for region: invalid-region
+2025-08-07 20:13:52,284 - prometheus_agent - ERROR - Failed to list workspaces: Could not connect to the endpoint URL: "https://aps.invalid-region.amazonaws.com/workspaces"
+   ✅ Invalid region handling: Failed to list workspaces: Could not connect to the endpoint URL: "https://aps.invalid-region.amazonaws.com/workspaces"
+
+⚡ Testing performance...
+2025-08-07 20:13:52,285 - prometheus_agent - INFO - Listing workspaces in region: us-east-1
+2025-08-07 20:13:52,386 - prometheus_agent - INFO - Listing workspaces in region: us-east-1
+2025-08-07 20:13:52,476 - prometheus_agent - INFO - Listing workspaces in region: us-east-1
+   ✅ Completed 3/3 operations in 0.28s
+
+✅ Local testing completed!
+
+ℹ️  Test Summary:
+   - Agent initialization: ✅
+   - Tool registration: ✅
+   - AWS API integration: ✅
+   - Error handling: ✅
+   - Multi-region support: ✅
+   - Performance: ✅
+
+📝 Notes:
+   - Some tests may show errors if you don't have Prometheus workspaces
+     in your AWS account, but the agent initialization should work.
+   - Make sure your AWS credentials are configured properly.
+   - The agent prepares queries but doesn't execute them (requires SigV4 auth).
+   - Error handling tests are expected to show errors - that's normal!
+
+🎉 Agent is ready for use!
+
+📚 Next steps:
+   1. Install Strands Agent SDK: pip3 install strands-agent-sdk
+   2. Integrate with your Strands system
+   3. Deploy to your preferred environment
+   4. Run: python3 prometheus_agent.py
+
+╭─   ~/L/Cl/O/TI/CSE/environment/ag/s/prometheus-strands-sdk-agent   main ?1 ·  15s  08:13:52 PM
+╰─❯ 
+
+╭─   ~/L/Cl/O/TI/CSE/environment/ag/s/prometheus-strands-sdk-agent   main ?1 ·  15s  08:13:52 PM
+╰─❯ python3 config.py
+🔧 Agent Configuration:
+  Name: prometheus-strands-agent
+  Version: 1.0.0
+  Description: Strands agent for interacting with Amazon Managed Prometheus workspaces
+  Default Region: us-east-1
+  Supported Regions: 15 regions
+  Log Level: INFO
+  Max Concurrent Requests: 10
+  Request Timeout: 30s
+  All Tools Enabled: True
+
+✅ Configuration is valid
+
+╭─   ~/L/Cl/O/TI/CSE/environment/ag/s/prometheus-strands-sdk-agent   main ?1 ·······  08:13:57 PM
+╰─❯ 
